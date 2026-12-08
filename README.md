@@ -50,14 +50,3 @@ The script restores `CaptainAmerica-PC-Standalone.zip`. Extract the restored arc
 
 ---
 
-## Known Bugs & Limitations
-
-- **Why It Uses a Hidden RPCS3 Runtime (Not a Pure Recompiled Native `.exe`):** PS3 `BLUS30642` (`EBOOT.BIN`) is compiled for PowerPC64 and the Cell SPU architecture, with machine code that calls the closed PS3 SDK (`dev_flash` / RSX GPU). There is no automated conversion that turns these binaries directly into standalone native PC `.exe` code; the RPCS3 LLVM CPU/SPU recompiler and Vulkan backend are required at runtime.
-- **Analog Camera Emulation:** Camera rotation maps 2D mouse/trackpad deltas onto emulated Right Stick axes (`I/J/K/L` + RPCS3 stick lerp/multiplier). Very tiny movements below `CameraDeadzone` are intentionally ignored to stop jitter.
-- **Mixed Graphical HUD Button Icons:** Text-rendered prompts from `english.data` (`NLOC`) display PC keys, while standalone graphic HUD/QTE sprite icons baked inside textures in the 4.1 GB `game.psarc` remain PS3 controller symbols unless manually modded with custom textures.
-- **First-Visit Shader Micro-Stutters:** Async shader compilation avoids long freezes, though brand-new areas still build Vulkan/LLVM caches once per shader (`Engine\ShieldCore\cache\`).
-- **Tamper Protection Limits:** `Engine\` is marked Hidden+System, runtime YAML configs are locked Read-Only while running, external games in `ShieldCore\games\` are blocked, and `CASS.exe` verifies `BLUS30642` `EBOOT.BIN` & `PARAM.SFO`. However, no offline PC distribution can stop an administrator from viewing hidden files or inspecting compiled binaries.
-- **First-Time Install Wait (~30–60s):** The distributable `.zip` omits the duplicate 3.93 GB cached `dev_hdd0\game\BLUS30642INST` copy to save download size; the game automatically installs its HDD data once from `game.psarc` on first launch.
-
----
-
