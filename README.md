@@ -6,13 +6,31 @@
 
 ## Download
 
-The complete distribution is too large for one GitHub release asset. Download all four `.part001` through `.part004` files from the latest GitHub Release, place them in the same folder, and run:
+The complete distribution is too large for one GitHub release asset.
+
+1. Open the **[latest GitHub Release](../../releases/latest)**.
+2. Under **Assets**, download **all four** archive parts:
+   - `CaptainAmerica-PC-Standalone.zip.part001`
+   - `CaptainAmerica-PC-Standalone.zip.part002`
+   - `CaptainAmerica-PC-Standalone.zip.part003`
+   - `CaptainAmerica-PC-Standalone.zip.part004`
+3. Download [`Join-CASSArchive.ps1`](Join-CASSArchive.ps1) or keep this repository's copy of the script.
+4. Put the script and **all four parts** in the **same folder**. Do not rename or open the `.part*` files.
+5. In PowerShell, open that folder and run:
 
 ```powershell
 .\Join-CASSArchive.ps1
 ```
 
-The script restores `CaptainAmerica-PC-Standalone.zip`. Extract the restored archive to install and run the game.
+The script checks that all four parts are present, joins them in numbered order, and creates `CaptainAmerica-PC-Standalone.zip`.
+
+If Windows blocks script execution, run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Join-CASSArchive.ps1
+```
+
+Then extract `CaptainAmerica-PC-Standalone.zip` and run `CASS.exe` from the extracted folder. Do not delete the original `.part*` files until extraction is complete and the game starts successfully.
 
 ---
 
