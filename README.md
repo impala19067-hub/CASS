@@ -61,18 +61,3 @@ The script restores `CaptainAmerica-PC-Standalone.zip`. Extract the restored arc
 
 ---
 
-## Future Modification & Modding Possibilities
-
-Yes—this build is directly moddable! Here is what you can modify or build next:
-
-1. **Custom Captain America Suits & Shield Skins (`Mods\<ModName>\art\characters\`):**
-   - Use **Extract Base Suits** in `CASS_ModInjector.exe` to export `captainamerica.data/.dict` (and `classiccostumeextra`, `ultimatescostumeextra`, `shield`, `gameplayshield`). These use Next Level Games' `.dict` + `.data` bundle format (PS3 GTF/DDS textures + meshes). Repack or re-skin textures and inject via `CASS_ModInjector.exe`.
-2. **Graphical QTE / HUD Icon Replacement (`game.psarc` `/art/fe/`):**
-   - Extract `/art/fe/febundleglobal_res.data`, `febundleingame_res.data`, and `hud.data` from `game.psarc`, swap the remaining graphical DualShock button sprites for PC key sprites, and inject the modded `.data/.dict` via `Mods\`.
-3. **Gameplay & Memory Patches (`Engine\ShieldCore\patches\imported_patch.yml`):**
-   - Create RPCS3 YAML PPU/SPU memory patches for custom FOV, disabling blur/bloom, infinite Focus meter, all-costume unlocks from Prologue, enemy AI speed, or 60 FPS delta-time tuning, and drop them into `Mods\<ModName>\`.
-4. **Audio, Dialogue & Bink Video Mods:**
-   - Replace Wwise `.bnk` soundbanks (`/art/wwiseaudio/`) or intro `.bik` movies inside `game.psarc` via `CASS_ModInjector.exe`.
-5. **Engine Config Tweakers (`bootup.psarc` `/ini/*.cfg` & `NLOC` text):**
-   - Edit `/ini/demo1.cfg`, `/ini/releasetweakerfilter.txt`, or `/art/fe/localization/*.data` in `bootup.psarc` to alter strings, credits, or debug/tweaker flags.
-6. **Hard Limits (Not Easily Moddable Without Reversing C++):** Adding new campaign missions, levels, or custom game logic requires reverse-engineering compiled PowerPC `EBOOT.BIN`.
